@@ -329,10 +329,11 @@
         <input type="hidden" name="_subject" value="New sourcing request">
         <input type="hidden" name="_captcha" value="false">
         <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_replyto" id="replyto">
 
         <div class="field">
           <label for="email">Your email</label>
-          <input type="email" id="email" name="email" placeholder="you@company.com" required>
+          <input type="email" id="email" name="email" oninput="document.getElementById('replyto').value=this.value" placeholder="you@company.com" required>
         </div>
 
         <div class="field">
