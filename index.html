@@ -132,6 +132,60 @@
   .foot-grid a{display:block;padding:3px 0}
   .foot-grid a:hover{color:#0f172a}
   .legal{border-top:1px solid #e5e7eb;padding-top:22px;font-size:12.5px;color:#94a3b8;line-height:1.7}
+
+  /* compare block */
+  .cmp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .cmp-card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:26px;display:flex;flex-direction:column}
+  .cmp-card.hl{border:2px solid #f97316;box-shadow:0 16px 36px -20px rgba(249,115,22,.45)}
+  .cmp-tag{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#64748b;margin-bottom:14px}
+  .cmp-card.hl .cmp-tag{color:#ea580c}
+  .cmp-visual{height:150px;border-radius:12px;overflow:hidden;background:#f1f5f9;margin-bottom:18px}
+  .cmp-visual img{width:100%;height:100%;object-fit:cover;display:block}
+  .cmp-price{font-size:28px;font-weight:800;letter-spacing:-.02em}
+  .cmp-price small{font-size:13px;font-weight:600;color:#94a3b8}
+  .cmp-cny{font-size:14px;color:#475569;margin-top:4px}
+  .cmp-note{font-size:13px;color:#64748b;margin-top:14px;flex:1}
+  .cmp-badge{display:inline-block;margin-top:14px;font-size:12px;font-weight:700;background:#fff7ed;color:#c2410c;border:1px solid #fed7aa;padding:4px 10px;border-radius:999px;width:fit-content}
+
+  .cat-block{display:flex;gap:22px;background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:22px;margin-bottom:18px;align-items:center}
+  .cat-img{width:150px;height:150px;border-radius:12px;object-fit:cover;background:#f1f5f9;flex:none}
+  .cat-body{flex:1;min-width:0}
+  .cat-title{font-size:17px;font-weight:800}
+  .cat-title small{display:block;font-weight:500;color:#94a3b8;font-size:12px;margin-top:2px}
+  .cat-prices{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+  .cat-price{border:1px solid #eef2f7;border-radius:12px;padding:12px 14px}
+  .cat-price .ctag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#64748b}
+  .cat-price .usd{font-weight:800;font-size:18px;margin-top:4px;letter-spacing:-.01em}
+  .cat-price .cny{font-size:12px;color:#64748b;margin-top:2px}
+  .cat-price.bulk{border-color:#fed7aa;background:#fff7ed}
+  .cat-price.bulk .usd{color:#ea580c}
+
+  .tbl-scroll{overflow-x:auto;border:1px solid #e5e7eb;border-radius:16px}
+  .cmp-table{width:100%;border-collapse:collapse;min-width:720px;font-size:14px}
+  .cmp-table thead th{background:#f8fafc;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#64748b;padding:14px 16px}
+  .cmp-table tbody td{padding:16px;border-top:1px solid #eef2f7;vertical-align:middle}
+  .cmp-table tbody tr:nth-child(even){background:#fcfdfe}
+  .p-name{font-weight:700;color:#0f172a}
+  .p-name small{display:block;font-weight:500;color:#94a3b8;font-size:12px;margin-top:2px}
+  .cell-product{display:flex;gap:12px;align-items:center}
+  .product-thumb{width:56px;height:56px;border-radius:10px;object-fit:cover;background:#f1f5f9;flex:none}
+  .cmp-table .usd{font-weight:800;letter-spacing:-.01em}
+  .cmp-table .cny{display:block;font-size:12px;color:#64748b;margin-top:2px}
+  .cmp-table .bulk .usd{color:#ea580c}
+
+  .cmp-conclude{margin-top:28px;background:#0f172a;color:#fff;border-radius:16px;padding:26px 30px;font-size:16px;line-height:1.7}
+  .cmp-conclude b{color:#f97316}
+
+  .disclaimer{margin-top:24px;background:#fffbeb;border:1px solid #fde68a;border-radius:16px;padding:20px 24px}
+  .disclaimer .d-title{font-size:13px;font-weight:800;color:#b45309;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+  .disclaimer p{font-size:13.5px;color:#78350f;line-height:1.7}
+  .cmp-fine{font-size:12.5px;color:#94a3b8;margin-top:16px;line-height:1.7}
+  @media(max-width:820px){
+    .cmp-grid{grid-template-columns:1fr}
+    .cat-block{flex-direction:column;align-items:stretch}
+    .cat-img{width:100%;height:180px}
+    .cat-prices{grid-template-columns:1fr}
+  }
 </style>
 </head>
 <body>
@@ -143,6 +197,7 @@
       <div class="navlinks">
         <a href="#how">How it works</a>
         <a href="#pricing">Pricing</a>
+        <a href="#compare">Compare</a>
         <a href="#faq">FAQ</a>
       </div>
       <a class="navcta" href="#start">Send an item</a>
@@ -346,6 +401,167 @@
   </div>
 </section>
 
+<section id="compare">
+  <div class="wrap">
+    <h2>Same item, three price points</h2>
+    <p class="sub">Example: a popular unbranded squishy fidget toy. What it costs overseas, what the Chinese factory charges in bulk, and what it goes for on China's second-hand market.</p>
+
+    <div class="cmp-grid">
+      <div class="cmp-card">
+        <div class="cmp-tag">Overseas retail</div>
+        <div class="cmp-visual"><img src="assets/os_retail.jpg" alt="Squishy toy, overseas retail"></div>
+        <div class="cmp-price">$5.99 – $9.99 <small>/ pc</small></div>
+        <div class="cmp-cny">≈ ¥40 – ¥67</div>
+        <div class="cmp-note">Single-piece retail on eBay, Amazon and Walmart for the same white-model squishy. Branded or limited-edition collectibles are not included here.</div>
+      </div>
+
+      <div class="cmp-card hl">
+        <div class="cmp-tag">1688 wholesale · factory</div>
+        <div class="cmp-visual"><img src="assets/cn_1688.jpg" alt="Squishy toy, 1688 factory bulk price"></div>
+        <div class="cmp-price">$0.15 – $0.45 <small>/ pc</small></div>
+        <div class="cmp-cny">¥1 – ¥3 · bulk MOQ, ex-works</div>
+        <div class="cmp-note">Factory bulk price from Yiwu / Jinhua suppliers on 1688. Per-unit price drops further at larger quantities; MOQ and lead time confirmed in the quote.</div>
+        <div class="cmp-badge">Lowest bulk price</div>
+      </div>
+
+      <div class="cmp-card">
+        <div class="cmp-tag">Xianyu second-hand</div>
+        <div class="cmp-visual"><img src="assets/cn_xianyu.jpg" alt="Squishy toy, Xianyu resale"></div>
+        <div class="cmp-price">$1.50 – $3.00 <small>/ pc</small></div>
+        <div class="cmp-cny">¥10 – ¥20 · personal resale</div>
+        <div class="cmp-note">Second-hand / open-box listings on Xianyu, China's resale market. Individual sellers; condition and authenticity vary, so this sits between factory bulk and overseas retail.</div>
+      </div>
+    </div>
+
+    <h3 style="font-size:19px;font-weight:800;margin:56px 0 20px;letter-spacing:-.01em">Other popular categories</h3>
+
+    <div class="cat-block">
+      <img class="cat-img" src="assets/cat_kitchen.jpg" alt="Silicone kitchen tools">
+      <div class="cat-body">
+        <div class="cat-title">Silicone kitchen tools<small>4–6 pc baking / utensil set</small></div>
+        <div class="cat-prices">
+          <div class="cat-price"><div class="ctag">Overseas retail</div><div class="usd">$12.99 – $19.99</div><div class="cny">≈ ¥87 – ¥134</div></div>
+          <div class="cat-price bulk"><div class="ctag">1688 factory bulk</div><div class="usd">$0.45 – $1.50</div><div class="cny">¥3 – ¥10 · bulk MOQ</div></div>
+          <div class="cat-price"><div class="ctag">Xianyu resale</div><div class="usd">$1.20 – $3.00</div><div class="cny">¥8 – ¥20</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cat-block">
+      <img class="cat-img" src="assets/cat_nightlight.jpg" alt="LED plug-in night light">
+      <div class="cat-body">
+        <div class="cat-title">LED plug-in night light<small>Light-sensor / motion night light</small></div>
+        <div class="cat-prices">
+          <div class="cat-price"><div class="ctag">Overseas retail</div><div class="usd">$6.99 – $12.99</div><div class="cny">≈ ¥47 – ¥87</div></div>
+          <div class="cat-price bulk"><div class="ctag">1688 factory bulk</div><div class="usd">$0.19 – $0.90</div><div class="cny">¥1.3 – ¥6 · bulk MOQ</div></div>
+          <div class="cat-price"><div class="ctag">Xianyu resale</div><div class="usd">$0.75 – $2.25</div><div class="cny">¥5 – ¥15</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cat-block">
+      <img class="cat-img" src="assets/cat_pet.jpg" alt="Dog and pet toy">
+      <div class="cat-body">
+        <div class="cat-title">Dog / pet toy<small>Single toy or small pack</small></div>
+        <div class="cat-prices">
+          <div class="cat-price"><div class="ctag">Overseas retail</div><div class="usd">$7.99 – $14.99</div><div class="cny">≈ ¥54 – ¥100</div></div>
+          <div class="cat-price bulk"><div class="ctag">1688 factory bulk</div><div class="usd">$0.10 – $0.60</div><div class="cny">¥0.7 – ¥4 · bulk MOQ</div></div>
+          <div class="cat-price"><div class="ctag">Xianyu resale</div><div class="usd">$0.75 – $2.25</div><div class="cny">¥5 – ¥15</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cat-block">
+      <img class="cat-img" src="assets/cat_grip.jpg" alt="Magnetic phone ring grip">
+      <div class="cat-body">
+        <div class="cat-title">Magnetic phone ring grip<small>MagSafe-style ring stand</small></div>
+        <div class="cat-prices">
+          <div class="cat-price"><div class="ctag">Overseas retail</div><div class="usd">$9.99 – $16.99</div><div class="cny">≈ ¥67 – ¥114</div></div>
+          <div class="cat-price bulk"><div class="ctag">1688 factory bulk</div><div class="usd">$0.31 – $1.35</div><div class="cny">¥2.1 – ¥9 · bulk MOQ</div></div>
+          <div class="cat-price"><div class="ctag">Xianyu resale</div><div class="usd">$0.75 – $1.80</div><div class="cny">¥5 – ¥12</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cat-block">
+      <img class="cat-img" src="assets/cat_storage.jpg" alt="Desk and cabinet storage box">
+      <div class="cat-body">
+        <div class="cat-title">Desk / cabinet storage box<small>Plastic organizer bin</small></div>
+        <div class="cat-prices">
+          <div class="cat-price"><div class="ctag">Overseas retail</div><div class="usd">$10.99 – $18.99</div><div class="cny">≈ ¥74 – ¥127</div></div>
+          <div class="cat-price bulk"><div class="ctag">1688 factory bulk</div><div class="usd">$0.27 – $1.72</div><div class="cny">¥1.8 – ¥11.5 · bulk MOQ</div></div>
+          <div class="cat-price"><div class="ctag">Xianyu resale</div><div class="usd">$0.90 – $2.25</div><div class="cny">¥6 – ¥15</div></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="font-size:19px;font-weight:800;margin:56px 0 20px;letter-spacing:-.01em">Summary comparison</h3>
+    <div class="tbl-scroll">
+      <table class="cmp-table">
+        <thead>
+          <tr>
+            <th>Product (unbranded white label)</th>
+            <th>Overseas retail</th>
+            <th>1688 factory bulk</th>
+            <th>Xianyu resale</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div class="cell-product"><img class="product-thumb" src="assets/os_retail.jpg" alt=""><div><div class="p-name">Squishy fidget toy<small>Slow-rising stress toy</small></div></div></div></td>
+            <td><span class="usd">$5.99 – $9.99</span><span class="cny">≈ ¥40 – ¥67</span></td>
+            <td class="bulk"><span class="usd">$0.15 – $0.45</span><span class="cny">¥1 – ¥3 · bulk MOQ</span></td>
+            <td><span class="usd">$1.50 – $3.00</span><span class="cny">¥10 – ¥20</span></td>
+          </tr>
+          <tr>
+            <td><div class="cell-product"><img class="product-thumb" src="assets/cat_kitchen.jpg" alt=""><div><div class="p-name">Silicone kitchen tools<small>4–6 pc baking / utensil set</small></div></div></div></td>
+            <td><span class="usd">$12.99 – $19.99</span><span class="cny">≈ ¥87 – ¥134</span></td>
+            <td class="bulk"><span class="usd">$0.45 – $1.50</span><span class="cny">¥3 – ¥10 · bulk MOQ</span></td>
+            <td><span class="usd">$1.20 – $3.00</span><span class="cny">¥8 – ¥20</span></td>
+          </tr>
+          <tr>
+            <td><div class="cell-product"><img class="product-thumb" src="assets/cat_nightlight.jpg" alt=""><div><div class="p-name">LED plug-in night light<small>Light-sensor / motion night light</small></div></div></div></td>
+            <td><span class="usd">$6.99 – $12.99</span><span class="cny">≈ ¥47 – ¥87</span></td>
+            <td class="bulk"><span class="usd">$0.19 – $0.90</span><span class="cny">¥1.3 – ¥6 · bulk MOQ</span></td>
+            <td><span class="usd">$0.75 – $2.25</span><span class="cny">¥5 – ¥15</span></td>
+          </tr>
+          <tr>
+            <td><div class="cell-product"><img class="product-thumb" src="assets/cat_pet.jpg" alt=""><div><div class="p-name">Dog / pet toy<small>Single toy or small pack</small></div></div></div></td>
+            <td><span class="usd">$7.99 – $14.99</span><span class="cny">≈ ¥54 – ¥100</span></td>
+            <td class="bulk"><span class="usd">$0.10 – $0.60</span><span class="cny">¥0.7 – ¥4 · bulk MOQ</span></td>
+            <td><span class="usd">$0.75 – $2.25</span><span class="cny">¥5 – ¥15</span></td>
+          </tr>
+          <tr>
+            <td><div class="cell-product"><img class="product-thumb" src="assets/cat_grip.jpg" alt=""><div><div class="p-name">Magnetic phone ring grip<small>MagSafe-style ring stand</small></div></div></div></td>
+            <td><span class="usd">$9.99 – $16.99</span><span class="cny">≈ ¥67 – ¥114</span></td>
+            <td class="bulk"><span class="usd">$0.31 – $1.35</span><span class="cny">¥2.1 – ¥9 · bulk MOQ</span></td>
+            <td><span class="usd">$0.75 – $1.80</span><span class="cny">¥5 – ¥12</span></td>
+          </tr>
+          <tr>
+            <td><div class="cell-product"><img class="product-thumb" src="assets/cat_storage.jpg" alt=""><div><div class="p-name">Desk / cabinet storage box<small>Plastic organizer bin</small></div></div></div></td>
+            <td><span class="usd">$10.99 – $18.99</span><span class="cny">≈ ¥74 – ¥127</span></td>
+            <td class="bulk"><span class="usd">$0.27 – $1.72</span><span class="cny">¥1.8 – ¥11.5 · bulk MOQ</span></td>
+            <td><span class="usd">$0.90 – $2.25</span><span class="cny">¥6 – ¥15</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cmp-conclude">
+      Overseas retail is often <b>several to ten times the factory bulk price</b> — before international freight, customs, and our sourcing fee. The factory price is what we verify and quote back to you.
+    </div>
+
+    <div class="disclaimer">
+      <div class="d-title">Reference only — not real prices</div>
+      <p>All figures shown are approximate ranges based on public online listings around 2026-12-18 (FX reference: 1 USD ≈ 6.70 CNY). They are <b>not real, final, or binding prices</b> and do not represent any actual transaction. A confirmed quote is provided only after we check the exact item, quantity, material, packaging, MOQ and stock for you. Final price varies by supplier, quantity, freight, customs and season. We work with white-label, unbranded products only; branded, replica and limited-edition collectibles are not sourced.</p>
+    </div>
+
+    <p class="cmp-fine">
+      Example based on public listings on 2026-12-18. Overseas retail figures are a reference range for comparable unbranded white-label items on Amazon / eBay / Walmart.
+    </p>
+  </div>
+</section>
+
 <section id="start">
   <div class="wrap">
     <div class="form-sec">
@@ -380,7 +596,7 @@
 
         <button type="submit" class="submit">Send my request</button>
         <p class="form-note">We reply within 48 hours. If we can't find it, you get that item refunded — no request needed.</p>
-        <p class="form-note" style="margin-top:8px">Prefer writing an email? Reach us at <a href="mailto:13036399791@163.com" style="color:#f97316;font-weight:600">13036399791@163.com</a></p>
+        <p class="form-note" style="margin-top:8px">Prefer email? Leave your email in the form above and we'll reply to your inbox.</p>
       </form>
     </div>
   </div>
@@ -438,7 +654,6 @@
       </div>
       <div>
         <h4>Contact</h4>
-        <a href="mailto:13036399791@163.com">13036399791@163.com</a>
         <a href="#start">Send an item</a>
       </div>
     </div>
