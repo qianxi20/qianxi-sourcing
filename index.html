@@ -186,6 +186,22 @@
     .cat-img{width:100%;height:180px}
     .cat-prices{grid-template-columns:1fr}
   }
+
+  .svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .svc-card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:28px}
+  .svc-card .svc-tag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#64748b;margin-bottom:12px}
+  .svc-card h3{font-size:18px;font-weight:800;margin-bottom:6px}
+  .svc-card p{font-size:14.5px;color:#64748b}
+  .svc-card ul{list-style:none;margin-top:14px}
+  .svc-card li{font-size:14px;color:#475569;padding:5px 0 5px 22px;position:relative}
+  .svc-card li::before{content:"✓";position:absolute;left:0;color:#0f766e;font-weight:700}
+
+  .about{background:#f8fafc;border:1px solid #e5e7eb;border-radius:20px;padding:36px 40px;display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+  .about-avatar{width:64px;height:64px;border-radius:50%;background:#0f172a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;flex:none}
+  .about-body{flex:1;min-width:260px}
+  .about-body h3{font-size:18px;font-weight:800;margin-bottom:6px}
+  .about-body p{font-size:14.5px;color:#64748b;line-height:1.7}
+  @media(max-width:820px){.svc-grid{grid-template-columns:1fr}.about{padding:26px}}
 </style>
 </head>
 <body>
@@ -302,6 +318,35 @@
           <h3>You get a quote</h3>
           <p>A clean one-page quote: unit price range, MOQ, lead time, and the supplier's details if you want to go direct. If you'd rather we handle the order end to end, we do that for 5% of the goods value (minimum $20).</p>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Two ways we can help</h2>
+    <p class="sub">One for fresh goods from Chinese factories, one for second-hand items on China's largest resale marketplace.</p>
+    <div class="svc-grid">
+      <div class="svc-card">
+        <div class="svc-tag">New sourcing</div>
+        <h3>Factory &amp; wholesale on 1688</h3>
+        <p>You send a screenshot, photo or link. We find the exact item on 1688, Yiwu markets or the source factory, verify the supplier, and quote price, MOQ and lead time at your quantity.</p>
+        <ul>
+          <li>Exact match on SKU, colour, size and packaging</li>
+          <li>Supplier background check and stock confirmation</li>
+          <li>Written quote with photos and links</li>
+        </ul>
+      </div>
+      <div class="svc-card">
+        <div class="svc-tag">Second-hand</div>
+        <h3>Resale items on Xianyu</h3>
+        <p>For used, open-box or clearance items you spot on Xianyu, China's large second-hand marketplace, we act on your behalf: read the listing, judge whether the seller and item are genuine, negotiate the price, and coordinate the purchase. We know how the platform and its sellers actually work.</p>
+        <ul>
+          <li>Check the seller and listing for red flags</li>
+          <li>Negotiate price and ask for condition photos</li>
+          <li>Report back to you before you commit</li>
+        </ul>
       </div>
     </div>
   </div>
@@ -562,6 +607,18 @@
   </div>
 </section>
 
+<section>
+  <div class="wrap">
+    <div class="about">
+      <div class="about-avatar">RW</div>
+      <div class="about-body">
+        <h3>One person on the ground in China</h3>
+        <p>Hi, I'm Ronghui W, based in China. I deal directly with 1688 sellers, Yiwu suppliers and Xianyu resellers on your behalf. A first pass runs across the listings, then a person checks the supplier, the stock and the price at your quantity before anything goes back to you. I work with unbranded, white-label and OEM products only — no brand, replica or patented designs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="start">
   <div class="wrap">
     <div class="form-sec">
@@ -635,6 +692,11 @@
     <details>
       <summary>Is my information safe?</summary>
       <p>Your screenshots and details are used for that request only. We don't resell data, we don't add you to a mailing list, and we don't share your supplier with anyone else.</p>
+    </details>
+
+    <details>
+      <summary>Can you help me buy second-hand items on Xianyu?</summary>
+      <p>Yes. Send us the Xianyu listing or a screenshot of the item you want. We message the seller, check the listing for red flags, negotiate the price and ask for real condition photos, then report back before you commit. The second-hand seller ships directly; we act as your local middleman to verify and negotiate, not as the owner of the goods.</p>
     </details>
   </div>
 </section>
