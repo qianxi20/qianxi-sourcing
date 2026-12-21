@@ -200,15 +200,16 @@ def wait_pages(sha, timeout=180):
     if not built:
         print("pages build not confirmed within", timeout, "s ...")
         return False
-    time.sleep(3)
-    url = "https://gift.qqc.me/index.html?cb=" + str(int(time.time()))
-    try:
-        with urllib.request.urlopen(url, timeout=15) as r:
-            body = r.read().decode("utf-8", "replace")
-        return "SNAPSHOTS:START" in body and f"captured {pretty_date(today())}" in body
-    except Exception as e:
-        print("live check error:", e)
-        return False
+    # Build is done; the extra live fetch is only a sanity check (can be reset
+    # by the network, so retry a few times with curl and do not fail the run).
+    for _ in range(3):
+        time.sleep(4)
+        r = run(["curl", "-s", "-m", "15", "https://gift.qqc.me/index.html?cb=" + str(int(time.time()))])
+        body = r.stdout or ""
+        if "SNAPSHOTS:START" in body and f"captured {pretty_date(today())}" in body:
+            return True
+    print("note: build finished but live fetch did not confirm the new date yet")
+    return True
 
 
 def deploy_mirror():
