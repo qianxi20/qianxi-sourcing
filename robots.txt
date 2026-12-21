@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://qianxi20.github.io/qianxi-sourcing/sitemap.xml
+Sitemap: https://gift.qqc.me/sitemap.xml
