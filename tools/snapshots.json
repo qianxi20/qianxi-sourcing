@@ -1,16 +1,104 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "categories": [
-    {"slug": "pet-toys", "name": "Pet toys", "keyword": "宠物玩具", "unit": "pc", "price": "0.51", "captured": "2026-12-21", "alt": "1688 search results for pet toys with wholesale prices in CNY"},
-    {"slug": "storage-boxes", "name": "Storage boxes & organizers", "keyword": "收纳盒", "unit": "pc", "price": "4", "captured": "2026-12-21", "alt": "1688 search results for desk storage boxes with wholesale prices in CNY"},
-    {"slug": "phone-stands", "name": "Phone stands", "keyword": "手机支架", "unit": "pc", "price": "1.55", "captured": "2026-12-21", "alt": "1688 search results for phone stands with wholesale prices in CNY"},
-    {"slug": "squishy-toys", "name": "Squishy toys", "keyword": "捏捏乐", "unit": "pc", "price": "0.8", "captured": "2026-12-21", "alt": "1688 search results for squishy toys with wholesale prices in CNY"},
-    {"slug": "kitchen-tools", "name": "Kitchen gadgets", "keyword": "厨房小工具", "unit": "pc", "price": "0.02", "captured": "2026-12-21", "alt": "1688 search results for kitchen gadgets with wholesale prices in CNY"},
-    {"slug": "kids-toys", "name": "Kids' educational toys", "keyword": "儿童益智玩具", "unit": "pc", "price": "0.44", "captured": "2026-12-21", "alt": "1688 search results for kids educational toys with wholesale prices in CNY"},
-    {"slug": "cat-scratching-boards", "name": "Cat scratching boards", "keyword": "猫抓板", "unit": "pc", "price": "2.96", "captured": "2026-12-21", "alt": "1688 search results for cat scratching boards with wholesale prices in CNY"},
-    {"slug": "press-on-nails", "name": "Press-on nails", "keyword": "穿戴甲", "unit": "pack", "price": "0.12", "captured": "2026-12-21", "alt": "1688 search results for press-on nails showing wholesale factory prices in Chinese yuan"},
-    {"slug": "phone-cases", "name": "Phone cases", "keyword": "手机壳", "unit": "pc", "price": "1", "captured": "2026-12-21", "alt": "1688 search results for phone cases showing wholesale factory prices in Chinese yuan"},
-    {"slug": "desk-fans", "name": "Small desk fans", "keyword": "桌面小风扇", "unit": "pc", "price": "12.9", "captured": "2026-12-21", "alt": "1688 search results for small desk fans with wholesale prices in CNY"},
-    {"slug": "christmas-decor", "name": "Christmas decorations", "keyword": "圣诞装饰", "unit": "pc", "price": "1.9", "captured": "2026-12-21", "alt": "1688 search results for Christmas decorations with wholesale prices in CNY"}
+    {
+      "slug": "pet-toys",
+      "name": "Pet toys",
+      "keyword": "宠物玩具",
+      "unit": "pc",
+      "price": "0",
+      "captured": "2026-12-22",
+      "alt": "1688 search results for pet toys with wholesale prices in CNY"
+    },
+    {
+      "slug": "storage-boxes",
+      "name": "Storage boxes & organizers",
+      "keyword": "收纳盒",
+      "unit": "pc",
+      "price": "0",
+      "captured": "2026-12-22",
+      "alt": "1688 search results for desk storage boxes with wholesale prices in CNY"
+    },
+    {
+      "slug": "phone-stands",
+      "name": "Phone stands",
+      "keyword": "手机支架",
+      "unit": "pc",
+      "price": "0",
+      "captured": "2026-12-22",
+      "alt": "1688 search results for phone stands with wholesale prices in CNY"
+    },
+    {
+      "slug": "squishy-toys",
+      "name": "Squishy toys",
+      "keyword": "捏捏乐",
+      "unit": "pc",
+      "price": "0.8",
+      "captured": "2026-12-21",
+      "alt": "1688 search results for squishy toys with wholesale prices in CNY"
+    },
+    {
+      "slug": "kitchen-tools",
+      "name": "Kitchen gadgets",
+      "keyword": "厨房小工具",
+      "unit": "pc",
+      "price": "0.02",
+      "captured": "2026-12-21",
+      "alt": "1688 search results for kitchen gadgets with wholesale prices in CNY"
+    },
+    {
+      "slug": "kids-toys",
+      "name": "Kids' educational toys",
+      "keyword": "儿童益智玩具",
+      "unit": "pc",
+      "price": "0.44",
+      "captured": "2026-12-21",
+      "alt": "1688 search results for kids educational toys with wholesale prices in CNY"
+    },
+    {
+      "slug": "cat-scratching-boards",
+      "name": "Cat scratching boards",
+      "keyword": "猫抓板",
+      "unit": "pc",
+      "price": "2.96",
+      "captured": "2026-12-21",
+      "alt": "1688 search results for cat scratching boards with wholesale prices in CNY"
+    },
+    {
+      "slug": "press-on-nails",
+      "name": "Press-on nails",
+      "keyword": "穿戴甲",
+      "unit": "pack",
+      "price": "0.12",
+      "captured": "2026-12-21",
+      "alt": "1688 search results for press-on nails showing wholesale factory prices in Chinese yuan"
+    },
+    {
+      "slug": "phone-cases",
+      "name": "Phone cases",
+      "keyword": "手机壳",
+      "unit": "pc",
+      "price": "1",
+      "captured": "2026-12-21",
+      "alt": "1688 search results for phone cases showing wholesale factory prices in Chinese yuan"
+    },
+    {
+      "slug": "desk-fans",
+      "name": "Small desk fans",
+      "keyword": "桌面小风扇",
+      "unit": "pc",
+      "price": "12.9",
+      "captured": "2026-12-21",
+      "alt": "1688 search results for small desk fans with wholesale prices in CNY"
+    },
+    {
+      "slug": "christmas-decor",
+      "name": "Christmas decorations",
+      "keyword": "圣诞装饰",
+      "unit": "pc",
+      "price": "1.9",
+      "captured": "2026-12-21",
+      "alt": "1688 search results for Christmas decorations with wholesale prices in CNY"
+    }
   ]
 }
