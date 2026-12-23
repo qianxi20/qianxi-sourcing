@@ -264,6 +264,8 @@ FOOTER = """<footer>
         <a href="index.html#start">Send an item — $9</a>
         <a href="#" onclick="if(window.Tawk_API)Tawk_API.maximize();return false;">Chat with us</a>
         <a href="mailto:xdcu6910@agent.qq.com">xdcu6910@agent.qq.com</a>
+        <a href="https://www.fiverr.com/qianxisourcing/source-any-product-from-1688-yiwu-or-any-china-factory" target="_blank" rel="noopener">Order on Fiverr — 1688 sourcing</a>
+        <a href="https://www.fiverr.com/qianxisourcing/negotiate-and-buy-second-hand-items-for-you-on-xianyu-china" target="_blank" rel="noopener">Order on Fiverr — Xianyu buying</a>
       </div>
     </div>
     <div class="legal">
