@@ -20,6 +20,7 @@ import re
 import subprocess
 import sys
 import time
+import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -39,22 +40,34 @@ JS_TEMPLATE = r'''
 const np = await context.newPage();
 try {
   await np.setViewportSize({width:1280, height:800});
-  const url = "https://s.1688.com/selloffer/offer_search.htm?keywords=" + encodeURIComponent(__KEYWORD__);
+  const KW = __KEYWORD__;
+  const url = "https://s.1688.com/selloffer/offer_search.htm?keywords=" + __KEYWORD_GBK__;
   await np.goto(url, {waitUntil:"domcontentloaded", timeout:35000});
   await np.waitForTimeout(6500);
-  const info = await np.evaluate(() => {
+  const info = await np.evaluate((KW) => {
     const txt = (document.body.innerText || "");
     const cards = [...document.querySelectorAll('[class*="feedCard"]')].filter(e => e.offsetWidth);
     const blocked = /_____tmd_____\/punish/.test(location.href) || /拖动下方滑块|验证码拦截|滑块完成验证/.test(txt.slice(0, 600)) || (cards.length === 0 && /滑块|验证/.test(txt.slice(0, 300)));
+    const kwInput = document.getElementById("alisearch-input") || document.querySelector('input[name="keywords"]');
+    const shownKw = kwInput ? (kwInput.value || "").trim() : "";
+    const kwOk = shownKw.includes(KW) || (document.title || "").includes(KW);
     const prices = [];
     for (const c of cards.slice(0, 20)) {
-      const m = (c.innerText || "").match(/\u00a5\s*(\d+(?:\.\d+)?)/);
-      if (m) prices.push(parseFloat(m[1]));
+      const els = [...c.querySelectorAll('[class*="priceItem"]')];
+      const src = els.length ? els.map(e => e.innerText || "").join(" ") : (c.innerText || "");
+      const m = src.match(/[\u00a5\uffe5]\s*(\d+)(?:\s*\.\s*(\d+))?/);
+      if (m) {
+        const v = parseFloat(m[1] + (m[2] ? "." + m[2] : ""));
+        if (v > 0 && v < 10000000) prices.push(v);
+      }
     }
-    return {blocked, cards: cards.length, prices, finalUrl: location.href.slice(0, 140)};
-  });
+    return {blocked, kwOk, shownKw: shownKw.slice(0, 60), cards: cards.length, prices, finalUrl: location.href.slice(0, 140)};
+  }, KW);
   if (info.blocked) return {blocked: true, finalUrl: info.finalUrl};
+  if (!info.kwOk) return {blocked: false, error: "keyword echo mismatch: expected " + KW + ", page shows " + info.shownKw, cards: info.cards, finalUrl: info.finalUrl};
   if (!info.prices.length) return {blocked: false, error: "no price found on page", cards: info.cards, finalUrl: info.finalUrl};
+  await np.evaluate(() => window.scrollTo(0, 430));
+  await np.waitForTimeout(1200);
   const shot = await np.screenshot({type: "png"});
   return {blocked: false, minPrice: Math.min(...info.prices), cards: info.cards, shotPath: shot && shot.path, finalUrl: info.finalUrl};
 } finally {
@@ -95,7 +108,7 @@ def render_cards(cats):
             f'        <a class="snap-shot" href="assets/1688/{slug}.jpg" target="_blank" rel="noopener" title="Open full-size screenshot">'
             f'<img src="assets/1688/{slug}.jpg?v={v}" width="960" height="600" loading="lazy" decoding="async" alt="{esc(c["alt"])}"></a>\n'
             '        <div class="snap-cap">\n'
-            f'          <div class="snap-name">{esc(c["name"])}</div>\n'
+            f'          <div class="snap-name"><a href="1688-{slug}.html" title="Open the {esc(c["name"])} sourcing page">{esc(c["name"])}</a></div>\n'
             f'          <div class="snap-price">From ¥{c["price"]} / {c["unit"]}</div>\n'
             f'          <div class="snap-meta">CNY · ex-factory price · captured {pretty_date(c["captured"])}</div>\n'
             '        </div>\n'
@@ -124,7 +137,12 @@ def parse_tabbit(stdout):
 
 
 def fetch_category(cat, task="snap1688"):
-    js = JS_TEMPLATE.replace("__KEYWORD__", json.dumps(cat["keyword"], ensure_ascii=False))
+    kw = cat["keyword"]
+    try:
+        gbk = urllib.parse.quote(kw.encode("gbk"))
+    except UnicodeEncodeError:
+        gbk = urllib.parse.quote(kw.encode("gb18030"))
+    js = JS_TEMPLATE.replace("__KEYWORD_GBK__", json.dumps(gbk)).replace("__KEYWORD__", json.dumps(kw, ensure_ascii=False))
     r = run([TB, "nodejs", "--task", task, "--timeout-ms", "120000"], input=js)
     try:
         run([TB, "finish", "--task", task], timeout=30)
@@ -237,7 +255,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--count", type=int, default=3)
     ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--slug", help="force one specific slug")
+    ap.add_argument("--slug", help="force specific slug(s), comma-separated")
     ap.add_argument("--no-sleep", action="store_true")
     args = ap.parse_args()
 
@@ -252,9 +270,10 @@ def main():
     order = list(range(len(cats)))
     order.sort(key=lambda i: (cats[i]["captured"], i))
     if args.slug:
-        picks = [i for i, c in enumerate(cats) if c["slug"] == args.slug]
-        if not picks:
-            print("unknown slug", args.slug)
+        wanted = [s.strip() for s in args.slug.split(",") if s.strip()]
+        picks = [i for s in wanted for i, c in enumerate(cats) if c["slug"] == s]
+        if len(picks) != len(wanted):
+            print("unknown slug in", args.slug)
             return 1
     else:
         picks = order[: args.count]
@@ -292,13 +311,27 @@ def main():
     STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     write_html(cats)
 
-    files = ["index.html", "tools/snapshots.json"] + [f"assets/1688/{s}.jpg" for s in changed]
+    # keep the 11 category landing pages in sync with fresh prices / dates
+    changed_pages = []
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("build_category_pages", REPO / "tools" / "build_category_pages.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        changed_pages, idx_changed = mod.build()
+        print("category pages updated:", ", ".join(changed_pages) or "none", "| index chips:", idx_changed)
+    except Exception as e:
+        print("category pages rebuild failed:", e)
+
+    files = ["index.html", "tools/snapshots.json"] + [f"assets/1688/{s}.jpg" for s in changed] + changed_pages
     msg = f"Refresh 1688 snapshots: {', '.join(changed)} (captured {d})"
     sha = publish(msg, files)
     ok = wait_pages(sha, timeout=180)
     print("live on GitHub Pages:", ok, sha[:7])
     deploy_mirror()
-    ping_indexnow(["https://gift.qqc.me/", "https://gift.qqc.me/how-it-works.html"])
+    ping_urls = ["https://gift.qqc.me/", "https://gift.qqc.me/how-it-works.html"]
+    ping_urls += [f"https://gift.qqc.me/{p}" for p in changed_pages]
+    ping_indexnow(ping_urls)
     print("OK refreshed:", ", ".join(f"{s}" for s in changed))
     for c in cats:
         if c["slug"] in changed:
